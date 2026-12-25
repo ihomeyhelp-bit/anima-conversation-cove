@@ -23,6 +23,7 @@ export type Database = {
           quantity: number
           unit_price_cents: number
         }
+        ComputedFields: never
         Insert: {
           id?: string
           order_id: string
@@ -71,6 +72,7 @@ export type Database = {
           total_cents: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           customer_email: string
@@ -104,7 +106,7 @@ export type Database = {
       products: {
         Row: {
           active: boolean
-          bundles: Json
+          bundles: NonNullable<Json>
           category: string
           created_at: string
           custom_page: boolean
@@ -122,9 +124,10 @@ export type Database = {
           stock: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           active?: boolean
-          bundles?: Json
+          bundles?: NonNullable<Json>
           category?: string
           created_at?: string
           custom_page?: boolean
@@ -144,7 +147,7 @@ export type Database = {
         }
         Update: {
           active?: boolean
-          bundles?: Json
+          bundles?: NonNullable<Json>
           category?: string
           created_at?: string
           custom_page?: boolean
@@ -170,6 +173,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           role: Database["public"]["Enums"]["app_role"]
